@@ -11,7 +11,8 @@
       "zh"
     ],
     "analysis_concurrency": 5,
-    "enrichment_concurrency": 5
+    "enrichment_concurrency": 5,
+    "extra_headers": {"x-opencode-session": "horizon-daily-radar"}
   },
   "processing": {
     "profiles_dir": "profiles",
