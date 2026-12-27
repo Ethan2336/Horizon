@@ -234,6 +234,7 @@ class AIModelConfig(BaseModel):
     api_key_env: str
     chatgpt_account: Optional[str] = None
     extra_body: Optional[Dict[str, Any]] = None
+    extra_headers: Optional[Dict[str, str]] = None
     # Azure OpenAI specific; required when provider == AZURE
     azure_endpoint_env: Optional[str] = None
     api_version: Optional[str] = None
