@@ -1,6 +1,7 @@
 """Publish localized digests and notify subscribers about failed runs."""
 
 from dataclasses import dataclass, field
+from zoneinfo import ZoneInfo
 from datetime import datetime, timezone
 
 from rich.console import Console
@@ -116,7 +117,7 @@ class DigestPublisher:
         return True
 
     async def notify_failure(self, error: Exception) -> None:
-        date = datetime.now(timezone.utc).date().isoformat()
+        date = datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat()
         for notifier in (self.webhook, self.wechat):
             if notifier:
                 await notifier.send_failure(date=date, error_message=str(error))

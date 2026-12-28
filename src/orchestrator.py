@@ -4,6 +4,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from functools import cached_property
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from typing import List, Optional
 
 from rich.console import Console
@@ -120,7 +121,7 @@ class HorizonOrchestrator:
             published = await self.publisher.publish(
                 selected.items,
                 total_fetched=report.total_fetched,
-                date=datetime.now(timezone.utc).date().isoformat(),
+                date=datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat(),
             )
             summary.publication(published)
         except Exception as exc:
